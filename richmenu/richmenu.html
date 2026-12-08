@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- ต้นแบบภาพ rich menu ขนาด 2500×1686 — เปิดด้วย ?lang=th|lo|my แล้วจับภาพด้วย build-images.mjs
+     พื้นที่กด (ต้องตรงกับ server/richmenu-cli.js): ปุ่มงาน 4 ช่อง 1250×700 · แถบภาษา 3 ช่อง สูง 286 -->
+<html><head><meta charset="utf-8"><title>rich menu</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:2500px;height:1686px;overflow:hidden;background:#0b2a47}
+body{font-family:"Leelawadee UI","Myanmar Text","Noto Sans Thai","Noto Sans Lao","Noto Sans Myanmar",sans-serif;color:#fff}
+.grid{position:absolute;left:0;top:0;width:2500px;height:1400px;display:grid;grid-template-columns:1250px 1250px;grid-template-rows:700px 700px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;border:6px solid #0b2a47;border-radius:0}
+.tile svg{width:270px;height:270px}
+.tile .t{font-weight:700;font-size:118px;line-height:1.25;text-align:center;white-space:nowrap}
+.start{background:#1b7f3b}.photo{background:#164e80}.finish{background:#b42318}.mine{background:#3d4f63}
+.langs{position:absolute;left:0;top:1400px;width:2500px;height:286px;display:grid;grid-template-columns:833px 834px 833px;background:#0b2a47}
+.lang{display:flex;align-items:center;justify-content:center}
+.lang span{display:flex;align-items:center;justify-content:center;width:700px;height:190px;border-radius:95px;border:6px solid rgba(255,255,255,.55);font-weight:700;font-size:96px;line-height:1.2;color:#fff}
+.lang.on span{background:#fff;border-color:#fff;color:#0b2a47}
+html[lang="my"] .tile .t{font-size:104px;line-height:1.5}
+html[lang="my"] .tile{gap:26px}
+</style></head>
+<body>
+<div class="grid">
+  <div class="tile start"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="7"/><path d="M40 29 L74 50 L40 71 Z" fill="#fff"/></svg><div class="t" data-k="start"></div></div>
+  <div class="tile photo"><svg viewBox="0 0 100 100"><path d="M10 30 h18 l8 -12 h28 l8 12 h18 a6 6 0 0 1 6 6 v44 a6 6 0 0 1 -6 6 h-80 a6 6 0 0 1 -6 -6 v-44 a6 6 0 0 1 6 -6 z" fill="#fff"/><circle cx="50" cy="56" r="19" fill="#164e80"/><circle cx="50" cy="56" r="11" fill="#fff"/></svg><div class="t" data-k="photo"></div></div>
+  <div class="tile finish"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="7"/><rect x="31" y="31" width="38" height="38" rx="4" fill="#fff"/></svg><div class="t" data-k="finish"></div></div>
+  <div class="tile mine"><svg viewBox="0 0 100 100"><rect x="14" y="8" width="72" height="84" rx="8" fill="#fff"/><rect x="26" y="26" width="10" height="10" fill="#3d4f63"/><rect x="42" y="27" width="32" height="8" fill="#3d4f63"/><rect x="26" y="46" width="10" height="10" fill="#3d4f63"/><rect x="42" y="47" width="32" height="8" fill="#3d4f63"/><rect x="26" y="66" width="10" height="10" fill="#3d4f63"/><rect x="42" y="67" width="32" height="8" fill="#3d4f63"/></svg><div class="t" data-k="mine"></div></div>
+</div>
+<div class="langs">
+  <div class="lang" data-l="th"><span>ไทย</span></div>
+  <div class="lang" data-l="lo"><span>ລາວ</span></div>
+  <div class="lang" data-l="my"><span>မြန်မာ</span></div>
+</div>
+<script>
+const T = {
+  th: { start: 'เริ่มงาน OT', photo: 'ส่งรูป · ความคืบหน้า', finish: 'จบงาน OT', mine: 'รายการ OT ของฉัน' },
+  lo: { start: 'ເລີ່ມວຽກ OT', photo: 'ສົ່ງຮູບ · ຄວາມຄືບໜ້າ', finish: 'ຈົບວຽກ OT', mine: 'ລາຍການ OT ຂອງຂ້ອຍ' },
+  my: { start: 'OT စတင်ရန်', photo: 'ဓာတ်ပုံ · တိုးတက်မှု', finish: 'OT ပြီးဆုံးရန်', mine: 'ကျွန်ုပ်၏ OT စာရင်း' },
+};
+const lang = new URLSearchParams(location.search).get('lang') || 'th';
+document.documentElement.lang = lang;
+document.querySelectorAll('[data-k]').forEach(el => { el.textContent = T[lang][el.dataset.k]; });
+document.querySelectorAll('.lang').forEach(el => el.classList.toggle('on', el.dataset.l === lang));
+</script>
+</body></html>

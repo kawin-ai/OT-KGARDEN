@@ -1,0 +1,23 @@
+{
+  "th": {
+    "chatBar": "เมนู OT",
+    "btnStart": "เริ่มงาน OT",
+    "btnProgress": "ส่งรูป / ความคืบหน้า",
+    "btnFinish": "จบงาน OT",
+    "btnMine": "รายการ OT ของฉัน"
+  },
+  "lo": {
+    "chatBar": "ເມນູ OT",
+    "btnStart": "ເລີ່ມວຽກ OT",
+    "btnProgress": "ສົ່ງຮູບ / ຄວາມຄືບໜ້າ",
+    "btnFinish": "ຈົບວຽກ OT",
+    "btnMine": "ລາຍການ OT ຂອງຂ້ອຍ"
+  },
+  "my": {
+    "chatBar": "OT မီနူး",
+    "btnStart": "OT စတင်ရန်",
+    "btnProgress": "ဓာတ်ပုံ / တိုးတက်မှု",
+    "btnFinish": "OT ပြီးဆုံးရန်",
+    "btnMine": "ကျွန်ုပ်၏ OT စာရင်း"
+  }
+}

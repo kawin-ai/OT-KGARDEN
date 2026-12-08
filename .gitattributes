@@ -1,0 +1,6 @@
+# เก็บและดึงไฟล์ข้อความเป็น LF ทุกเครื่อง (ไฟล์ migration ถูกตรวจ checksum ถ้าขึ้นบรรทัดต่างกัน API จะไม่ยอมเริ่มกับฐานข้อมูลเดิม)
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.ico binary
+*.xlsx binary

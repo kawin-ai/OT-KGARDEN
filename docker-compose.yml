@@ -1,0 +1,45 @@
+# ระบบ OT ชุดใหม่ (Rust + PostgreSQL + Next.js) — รันคู่ขนานกับระบบเดิม (Node พอร์ต 8095) ได้
+#   docker compose up -d --build
+# ค่า LINE อ่านจากไฟล์ .env ข้างไฟล์นี้ (ดู .env.example) — ห้ามขึ้น repo
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: kgot
+      POSTGRES_USER: kgot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?ตั้ง POSTGRES_PASSWORD ใน .env}
+      TZ: Asia/Bangkok
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5433:5432" # เปิดเฉพาะในเครื่อง ไว้ต่อดูข้อมูล/ย้ายข้อมูล
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kgot -d kgot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://kgot:${POSTGRES_PASSWORD}@db:5432/kgot
+      PORT: "8096"
+      OT_DEV: ${OT_DEV:-0}
+      LINE_CHANNEL_SECRET: ${LINE_CHANNEL_SECRET:-}
+      LINE_CHANNEL_ACCESS_TOKEN: ${LINE_CHANNEL_ACCESS_TOKEN:-}
+      LINE_LINK_CONFIRMATION_TOKEN: ${LINE_LINK_CONFIRMATION_TOKEN:-${LINE_PROFILE_ACCESS_TOKEN:-}}
+      LINE_PROFILE_ACCESS_TOKEN: ${LINE_PROFILE_ACCESS_TOKEN:-}
+      LINE_LOGIN_CHANNEL_ID: ${LINE_LOGIN_CHANNEL_ID:-}
+      LIFF_ID: ${LIFF_ID:-}
+      OT_BASE_URL: ${OT_BASE_URL:-}
+    volumes:
+      - otdata:/data # รูปหลักฐาน
+    ports:
+      - "127.0.0.1:8096:8096"
+
+volumes:
+  pgdata:
+  otdata:

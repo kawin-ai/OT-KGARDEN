@@ -1,0 +1,1 @@
+ALTER TABLE line_accounts ADD COLUMN picture_url TEXT;
